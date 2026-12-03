@@ -1,0 +1,8 @@
+[
+  { "image": "images/mustang-dark-horse.jpg",
+    "caption": "🏎️ Mi nuevo juguete: Mustang Dark Horse 2024. Velocidad, estilo y tecnología. Como debe ser.",
+    "likes": 1234, "liked": false },
+  { "image": "images/707-car.jpg",
+    "caption": "Mi primer amor: Mazda RX-7. Siempre en mi corazón.",
+    "likes": 890, "liked": false }
+]

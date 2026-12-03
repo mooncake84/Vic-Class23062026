@@ -1,0 +1,28 @@
+meta {
+  name: Dar like (PUT)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/posts/{{postId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "image": "images/707-car.jpg",
+    "caption": "Post creado desde Bruno",
+    "likes": 1,
+    "liked": true
+  }
+}
+
+tests {
+  test("200 y like persistido", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().liked).to.equal(true);
+    expect(res.getBody().likes).to.equal(1);
+  });
+}

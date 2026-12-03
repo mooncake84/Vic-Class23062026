@@ -1,0 +1,247 @@
+/* ===== CARGA ASÍNCRONA: spinner, vacío y error ===== */
+.spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+  color: #b39286;
+  font-size: 0.95rem;
+}
+.spinner--compact {
+  padding: 12px;
+}
+
+.spinner__ring {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #f5e3df;
+  border-top-color: #d68b8b;
+  border-radius: 50%;
+  animation: spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner__ring {
+    animation-duration: 2.4s;
+  }
+}
+
+/* Mensaje de "no hay publicaciones" / error (mismo estilo que tenía el mensaje original) */
+.feed-status__message {
+  text-align: center;
+  color: #b39286;
+  padding: 30px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+.feed-status__message p {
+  margin: 0;
+}
+.feed-status__retry {
+  margin-top: 12px;
+}
+
+/* ===== GALERÍA DEL POPUP DE HISTORIAS (mismo aspecto que el contenido original) ===== */
+.story-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+#storyContent .story-gallery__image {
+  width: 45%;
+  border-radius: 16px;
+}
+/* ===== LOGIN / EDITAR PERFIL ===== */
+.modal--locked .modal__close-btn {
+  display: none;
+}
+.form__error {
+  color: #c0605f;
+  font-size: 0.85rem;
+  margin: 6px 2px 0;
+  min-height: 1.2em;
+}
+
+/* ===== EDITAR DESTACADAS ===== */
+.stories__edit-btn {
+  display: block;
+  margin: 0 0 0 auto;
+  padding: 4px 0;
+  background: none;
+  border: none;
+  color: #b39286;
+  font-family: inherit;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.stories__edit-btn:hover {
+  color: #d68b8b;
+}
+
+.highlights-modal {
+  max-width: 480px;
+}
+.modal__content select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #f5e3df;
+  border-radius: 12px;
+  background: #fffcf9;
+  font-size: 1rem;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.highlights__list {
+  list-style: none;
+  margin: 15px 0 0;
+  padding: 6px 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.highlights__item {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+.highlights__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #f5e3df;
+}
+.highlights__remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #d68b8b;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.highlights__remove:hover {
+  background: #c0605f;
+}
+.highlights__empty {
+  color: #b39286;
+  font-size: 0.9rem;
+}
+
+/* ===== CARRUSEL DE IMÁGENES (una a la vez) ===== */
+.carousel {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  outline: none;
+}
+.carousel:focus-visible {
+  outline: 2px solid #eab4b4;
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+#storyContent .carousel__image {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: 16px;
+  animation: carousel-fade 0.25s ease;
+}
+@keyframes carousel-fade {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.carousel__btn {
+  position: absolute;
+  top: calc(50% - 40px);
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: #8b6b6b;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+.carousel__btn:hover {
+  background: #fff;
+  transform: scale(1.08);
+}
+.carousel__btn:active {
+  transform: scale(0.95);
+}
+.carousel__btn:focus-visible {
+  outline: 2px solid #eab4b4;
+}
+.carousel__btn--prev {
+  left: 8px;
+}
+.carousel__btn--next {
+  right: 8px;
+}
+.carousel__counter {
+  font-size: 0.85rem;
+  color: #8b6b6b;
+}
+.carousel__dots {
+  display: flex;
+  gap: 8px;
+}
+.carousel__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f0d4d4;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.carousel__dot--active {
+  background: #eab4b4;
+  transform: scale(1.3);
+}
+.carousel__dot:focus-visible {
+  outline: 2px solid #8b6b6b;
+}
+@media (prefers-reduced-motion: reduce) {
+  #storyContent .carousel__image {
+    animation: none;
+  }
+  .carousel__btn,
+  .carousel__dot {
+    transition: none;
+  }
+}

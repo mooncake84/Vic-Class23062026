@@ -1,0 +1,14 @@
+[
+  { "type": "coches",  "label": "Coches",  "icon": "images/icons/car-svgrepo-com.svg",
+    "images": ["images/707-car.jpg", "images/honda nsx 1993.jpg", "images/mustang-dark-horse.jpg"] },
+  { "type": "gatos",   "label": "Gatos",   "icon": "images/icons/cat-face-svgrepo-com.svg",
+    "images": ["images/elizabeth.jpg", "images/images_eli.jpg"] },
+  { "type": "hacking", "label": "Hacking", "icon": "images/icons/laptop-device-pc-svgrepo-com.svg",
+    "images": ["images/hacking.webp", "images/707.png"] },
+  { "type": "juegos",  "label": "Juegos",  "icon": "images/icons/game-svgrepo-com.svg",
+    "images": ["images/lolol.jpg", "images/707.png"] },
+  { "type": "comida",  "label": "Comida",  "icon": "images/icons/food-wine-cheese-bread-national-culture-paris-svgrepo-com.svg",
+    "images": ["images/chips.jpg"] },
+  { "type": "ropa",    "label": "Ropa",    "icon": "images/icons/clothes-shirt-svgrepo-com.svg",
+    "images": ["images/maid_707.jpg"] }
+]

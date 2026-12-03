@@ -1,0 +1,9 @@
+{
+  "name": "vic-class-23062026",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node tools/seed.js",
+    "test": "node tools/smoke-test.js"
+  }
+}

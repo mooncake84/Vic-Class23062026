@@ -17,7 +17,7 @@
       <div class="top__user">
         <span>@707_luciel</span>
         <img
-          src="images/saeyoung_choi.jpg"
+          src="images/707.png"
           alt="Avatar"
           class="top__avatar"
           id="avatarTrigger"
@@ -61,6 +61,9 @@
         <div class="stories" id="storiesContainer">
           <!-- Generadas por JS -->
         </div>
+        <button type="button" class="stories__edit-btn" id="editHighlightsBtn">
+          ✎ Editar destacadas
+        </button>
 
         <template id="story-template">
           <div class="story" data-story="">
@@ -167,14 +170,63 @@
         </button>
         <h2>Editar perfil</h2>
         <form id="editForm">
-          <label for="name">Nombre</label>
-          <input type="text" id="name" value="Saeyoung Choi" />
+          <label for="name">Usuario</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="Escribe tu usuario"
+            autocomplete="off"
+          />
+          <p class="form__error" role="alert"></p>
           <label for="bio">Descripción</label>
           <textarea id="bio" rows="3">
  hacker · amante de los coches · gatos </textarea
           >
+          <label for="quote">Frase</label>
+          <textarea id="quote" rows="2">
+“La vida es un juego, y yo soy el mejor jugador.”</textarea
+          >
           <button type="submit" class="save-btn">Guardar</button>
         </form>
+      </div>
+    </div>
+
+    <!-- ===== POPUP DE EDICIÓN DE DESTACADAS ===== -->
+    <div class="modal modal--hidden" id="highlightsPopup">
+      <div class="modal__content highlights-modal">
+        <button class="modal__close-btn" aria-label="Cerrar">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="#8b6b6b"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <h2>Editar destacadas</h2>
+        <label for="highlightSelect">Destacada</label>
+        <select id="highlightSelect"></select>
+        <ul class="highlights__list" id="highlightsList"></ul>
+        <label for="highlightImageUrl">Nueva imagen (URL)</label>
+        <input
+          type="text"
+          id="highlightImageUrl"
+          placeholder="URL de la imagen"
+        />
+        <button type="button" class="save-btn" id="addHighlightImageBtn">
+          + Agregar imagen
+        </button>
+        <div
+          class="add-post__message"
+          id="highlightsMessage"
+          aria-live="polite"
+        ></div>
       </div>
     </div>
 
@@ -204,7 +256,54 @@
       </div>
     </div>
 
+    <!-- ===== PLANTILLA DE PUBLICACIÓN (se clona desde JS con los datos de la API) ===== -->
+    <template id="post-template">
+      <article class="post">
+        <div class="post__header">
+          <img alt="Avatar" class="post__avatar" />
+          <span class="post__username"></span>
+          <span class="post__date"></span>
+          <button class="post__delete-btn" aria-label="Eliminar publicación">
+            ⋯
+          </button>
+        </div>
+        <div class="post__image">
+          <img alt="Publicación" loading="lazy" />
+        </div>
+        <div class="post__content">
+          <p class="post__text"></p>
+          <button class="post__text-more" data-expand="true">Ver más</button>
+          <div class="post__actions">
+            <button class="post__like-btn">
+              <img
+                src="images/icons/heart-svgrepo-com.svg"
+                alt="Me gusta"
+                class="icon"
+              />
+              <span class="like-count"></span>
+            </button>
+            <span>
+              <img
+                src="images/icons/comment-svgrepo-com.svg"
+                alt="Comentarios"
+                class="icon"
+              />
+              <span class="post__comments"></span>
+            </span>
+            <span>
+              <img
+                src="images/icons/arrow-up-right-from-square-svgrepo-com.svg"
+                alt="Compartir"
+                class="icon"
+              />
+              <span class="post__shares"></span>
+            </span>
+          </div>
+        </div>
+      </article>
+    </template>
+
     <!-- ===== SCRIPTS ===== -->
-    <script src="scripts/scripts.js"></script>
+    <script type="module" src="scripts/scripts.js"></script>
   </body>
 </html>

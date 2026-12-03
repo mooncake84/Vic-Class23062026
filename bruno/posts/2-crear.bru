@@ -1,0 +1,32 @@
+meta {
+  name: Crear post
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/posts
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "image": "images/707-car.jpg",
+    "caption": "Post creado desde Bruno",
+    "likes": 0,
+    "liked": false,
+    "createdAt": "2026-11-29T12:00:00.000Z"
+  }
+}
+
+vars:post-response {
+  postId: res.body.id
+}
+
+tests {
+  test("201 y devuelve id", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+    expect(res.getBody()).to.have.property("id");
+  });
+}

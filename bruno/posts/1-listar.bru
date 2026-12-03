@@ -1,0 +1,18 @@
+meta {
+  name: Listar posts (más recientes primero)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/posts?sortBy=createdAt&order=desc
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 y arreglo", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.be.an("array");
+  });
+}

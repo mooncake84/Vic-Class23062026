@@ -1,0 +1,17 @@
+meta {
+  name: Eliminar post
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/posts/{{postId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
