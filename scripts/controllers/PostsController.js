@@ -5,7 +5,16 @@ import { ValidationError } from "../errors/ValidationError.js";
  * Todo llega por constructor: servicio, sección, vista de estado, avisos, confirmación y fábrica de tarjetas.
  */
 export class PostsController {
-  constructor({ postService, section, status, notifier, confirm, createCard, messages }) {
+  constructor({
+    postService,
+    section,
+    status,
+    notifier,
+    confirm,
+    createCard,
+    logger,
+    messages,
+  }) {
     this._service = postService;
     this._section = section;
     this._status = status;
@@ -13,6 +22,7 @@ export class PostsController {
     this._confirm = confirm;
     this._createCard = createCard;
     this._messages = messages;
+    this._logger = logger;
     this._cards = new Map();
     this._pendingLikes = new Set();
     this._loading = Promise.resolve();
@@ -63,12 +73,16 @@ export class PostsController {
       const post = await this._service.add({ imageUrl: url, caption });
       this._status.clear();
       this._section.addItem(post);
+      this._logger.imageAdded("postAdded", post.caption, post.image);
       this._notifier.show(this._messages.postAdded);
       return true;
     } catch (error) {
       const isValidation = error instanceof ValidationError;
       if (!isValidation) console.error(error);
-      this._notifier.show(isValidation ? error.message : this._messages.postAddError, { persist: true });
+      this._notifier.show(
+        isValidation ? error.message : this._messages.postAddError,
+        { persist: true },
+      );
       return false;
     }
   }

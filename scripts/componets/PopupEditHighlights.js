@@ -60,10 +60,17 @@ export class PopupEditHighlights extends Popup {
     }
   }
 
-  _handleRemove(index) {
-    this._highlights.removeImage(this._select.value, index);
-    this._renderImages();
-    this._notifier.show(this._messages.highlightImageRemoved);
+  async _handleRemove(index) {
+    try {
+      await this._highlights.removeImage(this._select.value, index);
+      this._renderImages();
+      this._notifier.show(this._messages.highlightImageRemoved);
+    } catch (error) {
+      console.error(error);
+      this._notifier.show(this._messages.highlightRemoveError, {
+        persist: true,
+      });
+    }
   }
 
   _renderOptions() {

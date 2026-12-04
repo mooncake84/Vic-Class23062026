@@ -2,6 +2,8 @@ import { CONFIG } from "./config/config.js";
 import { HttpClient } from "./api/HttpClient.js";
 import { PostRepository } from "./repositories/PostRepository.js";
 import { Story } from "./models/Story.js";
+import { StoryRepository } from "./repositories/StoryRepository.js";
+import { ActivityLogger } from "./services/ActivityLogger.js";
 import { ImageValidator } from "./services/ImageValidator.js";
 import { PostService } from "./services/PostService.js";
 import { PopupWithForm } from "./componets/PopupWithForm.js";
@@ -52,23 +54,11 @@ const imageValidator = new ImageValidator({
   timeoutMs: posts.imageCheckTimeoutMs,
 });
 
-// Las imágenes que se agregan o quitan de las destacadas se guardan en este navegador.
-const storyStorage = {
-  load() {
-    try {
-      return JSON.parse(localStorage.getItem(storage.storiesKey)) ?? {};
-    } catch {
-      return {};
-    }
-  },
-  save(imagesByType) {
-    try {
-      localStorage.setItem(storage.storiesKey, JSON.stringify(imagesByType));
-    } catch {
-      /* sin almacenamiento disponible: los cambios duran solo esta sesión */
-    }
-  },
-};
+// Avisa en la consola cada vez que se agrega una imagen (publicación o destacada).
+const logger = new ActivityLogger({
+  sink: console,
+  templates: messages.log,
+});
 
 // ===== Popup de edición de perfil =====
 const profileView = new ProfileView({
@@ -127,18 +117,8 @@ const storyPopup = new PopupWithGallery(selectors.storyPopup, popupOptions, {
 });
 storyPopup.setEventListeners();
 
-const savedImages = storyStorage.load();
-
 const storiesController = new StoriesController({
-  stories: stories.map(
-    (story) =>
-      new Story({
-        ...story,
-        images: Array.isArray(savedImages[story.type])
-          ? savedImages[story.type]
-          : story.images,
-      }),
-  ),
+  stories: stories.map((story) => new Story(story)),
   section: new Section(
     { renderer: (story) => storiesController.renderStory(story) },
     selectors.storiesContainer,
@@ -149,8 +129,9 @@ const storiesController = new StoriesController({
       templateSelector: selectors.storyTemplate,
       onSelect,
     }),
-  storage: storyStorage,
+  repository: new StoryRepository(httpClient, api.resources.stories),
   imageValidator,
+  logger,
   messages,
 });
 
@@ -195,6 +176,7 @@ const postsController = new PostsController({
   }),
   notifier: new Notifier(selectors.addPostMessage, ui.messageDurationMs),
   confirm: (text) => window.confirm(text),
+  logger,
   createCard: (post, handlers) =>
     new PostCard(post, {
       templateSelector: selectors.postTemplate,
@@ -219,5 +201,6 @@ new AddPostForm(
 ).setEventListeners();
 
 // ===== Arranque =====
-storiesController.render();
-postsController.load(); // asíncrono: muestra el spinner y pide las publicaciones a MockAPI
+storiesController.render(); // primero las imágenes de config.js
+storiesController.load(); // asíncrono: luego las guardadas en MockAPI
+postsController.load();
